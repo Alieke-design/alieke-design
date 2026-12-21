@@ -19,7 +19,7 @@ $data = lees($fh);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $in = json_decode(file_get_contents('php://input'), true);
   $k = is_array($in) && isset($in['k']) ? $in['k'] : '';
-  if (!is_string($k) || !preg_match('/^[0-9]{1,2}[A-D]$/', $k)) { flock($fh, LOCK_UN); fclose($fh); http_response_code(400); echo '{}'; exit; }
+  if (!is_string($k) || !preg_match('/^[0-9]{1,2}[A-E]$/', $k)) { flock($fh, LOCK_UN); fclose($fh); http_response_code(400); echo '{}'; exit; }
   if (!empty($in['v'])) { $data[$k] = date('c'); } else { unset($data[$k]); }
   ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($data)); fflush($fh);
 }
